@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Lying-In Clinic • Dashboard</title>
+  <link rel="stylesheet" href="css-web.css" />
+</head>
+<body class="theme-blue">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand__logo">🩺</span>
+      <span class="brand__name">Hospital App</span>
+      <button class="hamburger" id="toggleSidebar" aria-label="Open menu">☰</button>
+    </div>
+
+    <nav class="side-nav">
+      <a class="side-nav__item side-nav__item--active" href="#" data-link="dashboard">
+        <span class="icon">🏠</span> Dashboard
+      </a>
+      <a class="side-nav__item" href="#" data-link="midwives">
+        <span class="icon">🧑‍⚕️</span> Midwives
+      </a>
+      <a class="side-nav__item" href="#" data-link="patients">
+        <span class="icon">👩‍🍼</span> Patients
+      </a>
+      <a class="side-nav__item" href="#" data-link="newborn">
+        <span class="icon">🍼</span> Add Newborn Credentials
+      </a>
+      <a class="side-nav__item side-nav__item--danger" href="#" data-link="logout">
+        <span class="icon">↪</span> Logout
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="search">
+        <input type="search" placeholder="Search…" />
+      </div>
+      <div class="user">
+        <img class="avatar" src="./ASSIGMNET LAB/geo.jpg.jpg" alt="user"/>
+        <span class="user__name">Admin</span>
+      </div>
+    </header>
+
+
+    <section class="kpis">
+      <div class="kpi">
+        <div class="kpi__icon">👩‍🍼</div>
+        <div class="kpi__meta">
+          <div class="kpi__label">Patients</div>
+          <div class="kpi__value" id="kpiPatients">45</div>
+        </div>
+      </div>
+      <div class="kpi">
+        <div class="kpi__icon">🧑‍⚕️</div>
+        <div class="kpi__meta">
+          <div class="kpi__label">Midwives</div>
+          <div class="kpi__value" id="kpiMidwives">23</div>
+        </div>
+      </div>
+      <div class="kpi">
+        <div class="kpi__icon">🏥</div>
+        <div class="kpi__meta">
+          <div class="kpi__label">In Operation</div>
+          <div class="kpi__value" id="kpiOperation">14</div>
+        </div>
+      </div>
+      <!-- (Income removed as requested) -->
+    </section>
+
+    <!-- Middle: Calendar + Right Slider -->
+    <section class="grid grid--main">
+      <div class="card calendar-card">
+        <div class="card__header">
+          <h3>Calendar</h3>
+          <div class="calendar-nav">
+            <button class="btn btn--ghost" id="calPrev" aria-label="Previous month">‹</button>
+            <div id="calLabel" class="cal-label">Month YYYY</div>
+            <button class="btn btn--ghost" id="calNext" aria-label="Next month">›</button>
+          </div>
+        </div>
+        <div id="calendar" class="calendar"></div>
+      </div>
+
+      <div class="card midwives-card">
+        <div class="card__header">
+          <h3>Available Midwives</h3>
+          <div class="mw-controls">
+            <button class="btn btn--ghost" id="mwPrev" aria-label="Previous midwife">‹</button>
+            <button class="btn btn--ghost" id="mwNext" aria-label="Next midwife">›</button>
+          </div>
+        </div>
+
+        <div class="mw-slider">
+          <div id="mwTrack" class="mw-track">
+            <!-- JS injects midwife cards -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom: Appointment Request + Recent Patients -->
+    <section class="grid grid--bottom">
+      <div class="card">
+        <div class="card__header"><h3>Appointment Request</h3><a href="#" class="tiny-link">See all</a></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Patient</th><th>Contact</th><th>Date</th><th>Status</th></tr>
+            </thead>
+            <tbody id="apptBody"><!-- JS injects rows --></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__header"><h3>Recent Patients</h3></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Patient</th><th>Admission</th><th>Case</th><th>LOS</th></tr>
+            </thead>
+            <tbody id="recentBody"><!-- JS injects rows --></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Overlay for mobile off-canvas -->
+  <div class="overlay" id="overlay"></div>
+
+  <script src="java-web.js"></script>
+</body>
+</html>
